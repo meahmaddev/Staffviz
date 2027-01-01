@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+
+# results of a run
+output*/
+
+# footage of real people and model weights never go to Git
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.jpg
+*.png
+*.pt
+*.onnx
+*.engine

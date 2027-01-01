@@ -1,0 +1,38 @@
+# Copy this file for a real site and change every value to match it.
+site: {id: factory-1, timezone: Asia/Karachi}
+camera: {id: cam-01, fps: 5}
+
+detector:
+  model: yolov8s-pose.pt
+  confidence: 0.35
+  image_size: 960
+
+privacy:
+  blur_heads: true
+  masks: []
+
+# area      = where the operator's hips are while working (not the whole desk)
+# work_area = bench or desk top, where the hands work
+# needs_machine: true = without a machine signal, "no movement" is recorded as unclear
+stations:
+  - id: WS-01
+    name: Station 1
+    area: [[0.10, 0.40], [0.40, 0.40], [0.40, 0.90], [0.10, 0.90]]
+    work_area: [[0.10, 0.25], [0.40, 0.25], [0.40, 0.45], [0.10, 0.45]]
+    max_operators: 2
+    needs_machine: false
+
+rules:
+  idle_seconds: 180      # 3 minutes
+  away_seconds: 300      # 5 minutes
+  cooldown_seconds: 300
+
+# No alerts outside shifts, in breaks or on holidays.
+schedule:
+  shifts:
+    - {days: [mon, tue, wed, thu, fri, sat], start: "08:00", end: "17:00"}
+  breaks:
+    - {start: "10:30", end: "10:45"}
+    - {start: "13:00", end: "13:45"}
+    - {start: "15:30", end: "15:45"}
+  holidays: []           # e.g. ["2027-02-05"]

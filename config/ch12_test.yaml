@@ -1,0 +1,30 @@
+# Pilot 1 test on the recorded pharmacy clip (channel 12).
+# Times are short so that a 2-minute clip can show alerts. Real sites: config/site_example.yaml
+site: {id: test-site, timezone: Asia/Karachi}
+camera: {id: ch12, fps: 5}
+
+detector:
+  model: yolov8s-pose.pt
+  confidence: 0.35
+  image_size: 960
+
+# Never looked at and blacked out in every saved picture: the public waiting area.
+privacy:
+  blur_heads: true
+  masks:
+    - [[0.285, 0.0], [1.0, 0.0], [1.0, 0.10], [0.90, 0.15], [0.66, 0.19], [0.35, 0.28]]
+
+stations:
+  - id: WS-01
+    name: Left desk
+    area: [[0.285, 0.54], [0.395, 0.54], [0.395, 0.765], [0.285, 0.765]]
+    work_area: [[0.22, 0.40], [0.44, 0.36], [0.46, 0.50], [0.24, 0.58]]
+  - id: WS-02
+    name: Middle desk
+    area: [[0.505, 0.47], [0.59, 0.47], [0.59, 0.66], [0.505, 0.66]]
+    work_area: [[0.40, 0.36], [0.60, 0.31], [0.60, 0.44], [0.42, 0.50]]
+
+rules:
+  idle_seconds: 20
+  away_seconds: 15
+  cooldown_seconds: 30

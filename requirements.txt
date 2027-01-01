@@ -1,0 +1,9 @@
+# torch is not listed: the vast.ai PyTorch template already has the right GPU build.
+ultralytics==8.4.268
+lap>=0.5.12
+numpy>=1.26
+PyYAML>=6.0
+tzdata
+# tests
+pytest>=8
+jsonschema>=4
